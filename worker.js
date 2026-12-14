@@ -4,6 +4,11 @@ const reply = status => new Response(null, { status, headers: { 'Cache-Control':
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.origin !== 'https://feedback.trainlcd.app') return reply(403);
+    if (url.pathname === '/api/turnstile' && request.method === 'GET') {
+      if (!env.TURNSTILE_SITEKEY || !env.TURNSTILE_SECRET) return reply(503);
+      return Response.json({ sitekey: env.TURNSTILE_SITEKEY }, { headers: { 'Cache-Control': 'no-store' } });
+    }
     if (url.pathname !== '/api/feedback') return reply(404);
     if (request.method !== 'POST') return reply(405);
     if (request.headers.get('Origin') !== url.origin) return reply(403);
@@ -32,6 +37,19 @@ export default {
           typeof data.description !== 'string' ||
           !data.description.trim() || Object.keys(data).length !== 2) return reply(422);
       const description = data.description.trim();
+      const proof = request.headers.get('X-Turnstile-Token');
+      if (!proof || proof.length > 2048) return reply(403);
+      if (!env.TURNSTILE_SECRET) return reply(503);
+      const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: proof }),
+        redirect: 'error',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!verification.ok) return reply(503);
+      const verified = await verification.json();
+      if (verified?.success !== true || verified.action !== 'feedback' ||
+          verified.hostname !== 'feedback.trainlcd.app' || verified.cdata !== data.id) return reply(403);
       const auth = await env.TRAINLCD.fetch('https://trainlcd.internal/auth/token', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

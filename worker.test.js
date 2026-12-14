@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.js';
 
-const origin = 'https://form.example';
+const origin = 'https://feedback.trainlcd.app';
 const id = crypto.randomUUID();
 function request(body, headers = {}) {
   return new Request(origin + '/api/feedback', {
-    method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers }, body
+    method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'X-Turnstile-Token': 'fresh', ...headers }, body
   });
 }
-const env = { LIMITER: { limit: async () => ({ success: true }) } };
+const env = { TURNSTILE_SECRET: "test-only", LIMITER: { limit: async () => ({ success: true }) } };
 for (const [name, body, expected] of [
   ['invalid JSON', '{', 400],
   ['blank', JSON.stringify({ id, description: '　 ' }), 422],
@@ -24,10 +24,12 @@ test('cross-origin and rate limited requests', async () => {
   const limited = { LIMITER: { limit: async () => ({ success: false }) } };
   assert.equal((await worker.fetch(request('{}'), limited)).status, 429);
 });
-test('missing upstream service', async () => {
+test('missing upstream service', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json(valid));
   assert.equal((await worker.fetch(request(JSON.stringify({ id, description: 'x' })), env)).status, 503);
 });
-test('long report is authenticated and queued through the app service', async () => {
+test('long report is authenticated and queued through the app service', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json(valid));
   const description = 'あ'.repeat(5000);
   const calls = [];
   const service = { async fetch(url, init) {
@@ -47,4 +49,26 @@ test('long report is authenticated and queued through the app service', async ()
   } };
   assert.equal((await worker.fetch(request(JSON.stringify({ id, description })), { ...env, TRAINLCD: service })).status, 202);
   assert.deepEqual(calls, ['/auth/token', '/postFeedback']);
+});
+
+const valid = { success: true, hostname: 'feedback.trainlcd.app', action: 'feedback', cdata: id };
+test('verification failures stop before either service call', async t => {
+  let forwarded = 0;
+  const bindings = { ...env, TRAINLCD: { fetch() { forwarded++; } } };
+  const payload = JSON.stringify({ id, description: 'test' });
+  for (const result of [
+    { ...valid, success: false, 'error-codes': ['timeout-or-duplicate'] },
+    { ...valid, success: 'true' }, { ...valid, action: 'other' },
+    { ...valid, hostname: 'localhost' }, { ...valid, cdata: crypto.randomUUID() },
+  ]) {
+    const mock = t.mock.method(globalThis, 'fetch', async () => Response.json(result));
+    assert.equal((await worker.fetch(request(payload), bindings)).status, 403);
+    mock.mock.restore();
+  }
+  t.mock.method(globalThis, 'fetch', async () => { throw Error(); });
+  assert.equal((await worker.fetch(request(payload), bindings)).status, 503);
+  assert.equal((await worker.fetch(request(payload, { 'X-Turnstile-Token': '' }), bindings)).status, 403);
+  const alternate = new Request('https://questionnaire.workers.dev/api/feedback', request(payload));
+  assert.equal((await worker.fetch(alternate, bindings)).status, 403);
+  assert.equal(forwarded, 0);
 });

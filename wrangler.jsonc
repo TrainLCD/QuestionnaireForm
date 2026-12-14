@@ -28,5 +28,8 @@
       "custom_domain": true,
       "zone_name": "trainlcd.app"
     }
-  ]
+  ],
+  "vars": {
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGu58Cto6y28ysBT"
+  }
 }
