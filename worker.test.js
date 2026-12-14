@@ -72,3 +72,14 @@ test('verification failures stop before either service call', async t => {
   assert.equal((await worker.fetch(alternate, bindings)).status, 403);
   assert.equal(forwarded, 0);
 });
+
+test('header status exposes only the status label and handles upstream failures', async t => {
+  const upstream = t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url, 'https://status.trainlcd.app/api/status/snapshot');
+    return Response.json({ statusLabel: 'maintenance', services: [] });
+  });
+  const get = () => worker.fetch(new Request(origin + '/api/header-status'), env);
+  assert.deepEqual(await (await get()).json(), { statusLabel: 'maintenance' });
+  upstream.mock.mockImplementation(() => new Response(null, { status: 500 }));
+  assert.equal((await get()).status, 503);
+});

@@ -5,6 +5,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.origin !== 'https://feedback.trainlcd.app') return reply(403);
+    if (url.pathname === '/api/header-status' && request.method === 'GET') {
+      try {
+        const snapshot = await fetch('https://status.trainlcd.app/api/status/snapshot', {
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!snapshot.ok) return reply(503);
+        const { statusLabel } = await snapshot.json();
+        return Response.json({ statusLabel }, { headers: { 'Cache-Control': 'no-store' } });
+      } catch {
+        return reply(503);
+      }
+    }
     if (url.pathname === '/api/turnstile' && request.method === 'GET') {
       if (!env.TURNSTILE_SITEKEY || !env.TURNSTILE_SECRET) return reply(503);
       return Response.json({ sitekey: env.TURNSTILE_SITEKEY }, { headers: { 'Cache-Control': 'no-store' } });
