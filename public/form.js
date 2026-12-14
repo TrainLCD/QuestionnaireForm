@@ -1,3 +1,4 @@
+const localized = (ja, en) => document.documentElement.lang === 'ja' ? ja : en;
 const byId = id => document.getElementById(id);
 const form = byId('form');
 const input = byId('description');
@@ -46,7 +47,7 @@ async function challenge() {
     if (current !== generation) return;
     clearChallenge();
     byId('retry').hidden = false;
-    status.textContent = '送信前の確認ができませんでした。確認をやり直してください。';
+    status.textContent = localized('送信前の確認ができませんでした。確認をやり直してください。', 'Verification failed. Please retry verification.');
   };
   try {
     const response = await fetch('/api/turnstile', { signal: AbortSignal.timeout(8000) });
@@ -55,7 +56,7 @@ async function challenge() {
     await loadWidget();
     if (current !== generation) return;
     widget = window.turnstile.render('#challenge', {
-      sitekey, action: 'feedback', cData: id, appearance: 'interaction-only',
+      sitekey, language: document.documentElement.lang, action: 'feedback', cData: id, appearance: 'interaction-only',
       size: byId('challenge').clientWidth < 300 ? 'compact' : 'flexible',
       callback(token) {
         if (current !== generation) return;
@@ -69,7 +70,7 @@ async function challenge() {
 byId('retry').onclick = () => { status.textContent = ''; challenge(); };
 
 function refresh() {
-  byId('count').textContent = input.value.length.toLocaleString('ja-JP');
+  byId('count').textContent = input.value.length.toLocaleString(document.documentElement.lang);
   byId('review').disabled = sending || !input.value.trim();
   byId('clear').disabled = sending || !input.value;
   input.readOnly = sending;
@@ -81,7 +82,7 @@ input.addEventListener('input', () => {
   refresh();
 });
 byId('clear').onclick = () => {
-  if (confirm('入力した内容を破棄しますか？')) {
+  if (confirm(localized('入力した内容を破棄しますか？', 'Discard your feedback?'))) {
     form.reset();
     input.dispatchEvent(new Event('input'));
     input.focus();
@@ -113,7 +114,7 @@ byId('send').onclick = async () => {
   byId('send').disabled = byId('back').disabled = true;
   sending = true;
   refresh();
-  status.textContent = '送信中です…';
+  status.textContent = localized('送信中です…', 'Sending…');
   try {
     const response = await fetch('/api/feedback', {
       method: 'POST',
@@ -122,7 +123,7 @@ byId('send').onclick = async () => {
       signal: AbortSignal.timeout(20000)
     });
     if (response.status === 429) {
-      status.textContent = '送信が集中しています。1分ほど待ってから再度お試しください。';
+      status.textContent = localized('送信が集中しています。1分ほど待ってから再度お試しください。', 'Too many submissions. Please wait about a minute and try again.');
       return;
     }
     if (!response.ok) throw new Error();
@@ -134,7 +135,7 @@ byId('send').onclick = async () => {
     byId('success').querySelector('h2').focus();
     status.textContent = '';
   } catch {
-    status.textContent = '送信を確認できませんでした。通信状況を確認して、もう一度お試しください。';
+    status.textContent = localized('送信を確認できませんでした。通信状況を確認して、もう一度お試しください。', 'We could not confirm your submission. Check your connection and try again.');
   } finally {
     byId('back').disabled = false;
     if (!confirmation.hidden) challenge();
