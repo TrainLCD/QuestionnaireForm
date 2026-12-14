@@ -29,17 +29,31 @@ export default {
       let data;
       try { data = JSON.parse(body + decoder.decode()); } catch { return reply(400); }
       if (!data || typeof data.id !== 'string' || !uuid.test(data.id) ||
-          typeof data.description !== 'string' || data.description.length > 4000 ||
+          typeof data.description !== 'string' ||
           !data.description.trim() || Object.keys(data).length !== 2) return reply(422);
       const description = data.description.trim();
-      const result = await env.DB.prepare(
-        'INSERT INTO feedback(id, description) VALUES (?, ?) ON CONFLICT(id) DO NOTHING'
-      ).bind(data.id, description).run();
-      if (!result.meta.changes) {
-        const row = await env.DB.prepare('SELECT description FROM feedback WHERE id = ?').bind(data.id).first();
-        return reply(row?.description === description ? 200 : 409);
-      }
-      return reply(201);
+      const auth = await env.TRAINLCD.fetch('https://trainlcd.internal/auth/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ installId: 'questionnaire-' + crypto.randomUUID() }),
+      });
+      if (!auth.ok) return reply(503);
+      const { token } = await auth.json();
+      if (typeof token !== 'string' || !token) return reply(503);
+      const now = Date.now();
+      const report = {
+        id: 'web-' + data.id.toLowerCase(), description, reportType: 'feedback',
+        language: 'ja-JP', appVersion: 'Webフォーム', deviceInfo: null,
+        imageUrl: null, createdAt: now, updatedAt: now,
+      };
+      const upstream = await env.TRAINLCD.fetch('https://trainlcd.internal/postFeedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ data: { report } }),
+      });
+      if (!upstream.ok) return reply(upstream.status === 429 ? 429 : 503);
+      const { result } = await upstream.json();
+      return reply(result?.queued === true && result.ok === true && result.id === report.id ? 202 : 503);
     } catch {
       return reply(503);
     }

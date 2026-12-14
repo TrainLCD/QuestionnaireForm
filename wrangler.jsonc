@@ -5,13 +5,6 @@
   "assets": {
     "directory": "./public"
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "trainlcd-questionnaire",
-      "database_id": "00000000-0000-4000-8000-000000000000"
-    }
-  ],
   "ratelimits": [
     {
       "name": "LIMITER",
@@ -20,6 +13,20 @@
         "limit": 10,
         "period": 60
       }
+    }
+  ],
+  "services": [
+    {
+      "binding": "TRAINLCD",
+      "service": "trainlcd-worker"
+    }
+  ],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "feedback.trainlcd.app",
+      "custom_domain": true,
+      "zone_name": "trainlcd.app"
     }
   ]
 }

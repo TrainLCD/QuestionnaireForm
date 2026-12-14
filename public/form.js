@@ -27,7 +27,7 @@ byId('clear').onclick = () => {
 };
 form.onsubmit = event => {
   event.preventDefault();
-  if (sending || !input.value.trim()) return;
+  if (sending || !input.reportValidity() || !input.value.trim()) return;
   byId('preview').textContent = input.value.trim();
   form.hidden = true;
   confirmation.hidden = false;
