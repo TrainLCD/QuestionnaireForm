@@ -18,7 +18,7 @@ test('back and retry preserve draft and report id and require fresh verification
   const window = { addEventListener() {}, turnstile: {
     render(selector, config) { widget = config; return 0; }, remove() {},
   }};
-  const document = { getElementById: element, createElement: () => ({}),
+  const document = { documentElement: { lang: 'en' }, getElementById: element, createElement: () => ({}),
     head: { append() { window.feedbackTurnstileReady(); } } };
   async function fetch(path, options) {
     if (path === '/api/turnstile') return Response.json({ sitekey: 'mock' });
@@ -34,6 +34,7 @@ test('back and retry preserve draft and report id and require fresh verification
   };
   await review();
   const old = widget;
+  assert.equal(widget.language, 'en');
   element('back').onclick();
   assert.equal(element('description').value, '原稿');
   await review();

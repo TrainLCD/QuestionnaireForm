@@ -2,46 +2,47 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>フィードバック | TrainLCD</title>
+<title data-en="Feedback | TrainLCD">フィードバック | TrainLCD</title>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<script src="/language.js" type="module"></script>
 <script src="/header.js" type="module"></script>
 <script src="/form.js" type="module"></script>
 <header class="header">
   <div class="inner">
-    <a href="https://trainlcd.app/" aria-label="TrainLCD トップ" class="appLink">
+    <a href="https://trainlcd.app/" aria-label="TrainLCD トップ" data-en-aria-label="TrainLCD home" class="appLink">
       <img src="/logo.svg" alt="" width="25.26" height="32">
       <span class="title">TrainLCD</span>
     </a>
-    <nav class="nav" aria-label="サイト内ナビゲーション">
-      <a href="https://trainlcd.app/#features" class="navLink">できること</a>
-      <a href="https://trainlcd.app/#devices" class="navLink">対応端末</a>
-      <a href="https://trainlcd.app/faq" class="navLink">よくある質問</a>
+    <nav class="nav" aria-label="サイト内ナビゲーション" data-en-aria-label="Site navigation">
+      <a href="https://trainlcd.app/#features" class="navLink" data-en="Features">できること</a>
+      <a href="https://trainlcd.app/#devices" class="navLink" data-en="Supported devices">対応端末</a>
+      <a href="https://trainlcd.app/faq" class="navLink" data-en="FAQ">よくある質問</a>
     </nav>
     <div class="right">
-      <a class="container" href="https://status.trainlcd.app" rel="noopener noreferrer" target="_blank"><span class="label">障害情報</span><span class="status" hidden><span class="indicator" hidden></span><img class="warningIcon" src="/warning.svg" alt="" hidden><img class="errorIcon" src="/error.svg" alt="" hidden><span class="statusText"></span></span></a>
-      <a href="https://trainlcd.app/#download" class="cta">無料でダウンロード</a>
+      <a class="container" href="https://status.trainlcd.app" rel="noopener noreferrer" target="_blank"><span class="label" data-en="Service status">障害情報</span><span class="status" hidden><span class="indicator" hidden></span><img class="warningIcon" src="/warning.svg" alt="" hidden><img class="errorIcon" src="/error.svg" alt="" hidden><span class="statusText"></span></span></a>
+      <a href="https://trainlcd.app/#download" class="cta" data-en="Download for free">無料でダウンロード</a>
     </div>
   </div>
 </header>
 <main>
 <h1>Feedback</h1>
-<p class="intro">TrainLCDへのフィードバック</p>
+<p class="intro" data-en="Share your feedback about TrainLCD">TrainLCDへのフィードバック</p>
 <section>
 <form id="form">
-<label for="description">報告内容 <small>必須</small></label>
-<textarea id="description" required rows="7" placeholder="気づいたことや改善してほしい点を、できるだけ詳しくお書きください。"></textarea>
-<div class="counter"><output id="count" for="description">0</output> 文字</div>
-<p class="notice">氏名や連絡先などの個人情報は入力しないでください。</p>
-<div class="actions"><button type="button" id="clear" class="secondary" disabled>入力を消去</button><button id="review" disabled>入力内容を確認</button></div>
+<label for="description"><span data-en="Your feedback">報告内容</span> <small data-en="Required">必須</small></label>
+<textarea id="description" required rows="7" placeholder="気づいたことや改善してほしい点を、できるだけ詳しくお書きください。" data-en-placeholder="Describe what you noticed or would like to see improved in as much detail as possible."></textarea>
+<div class="counter"><output id="count" for="description">0</output> <span data-en="characters">文字</span></div>
+<p class="notice" data-en="Please leave out personal information such as your name or contact details.">氏名や連絡先などの個人情報は入力しないでください。</p>
+<div class="actions"><button type="button" id="clear" class="secondary" disabled data-en="Clear">入力を消去</button><button id="review" disabled data-en="Review feedback">入力内容を確認</button></div>
 </form>
-<div id="confirmation" hidden><h2 tabindex="-1">送信内容の確認</h2><div id="preview"></div><h3>送信する前に</h3><p>TrainLCDは個人で開発しています。内容によっては対応に時間がかかったり、対応できない場合があります。同じ内容の複数送信はお控えください。</p><div id="challenge"></div><button type="button" id="retry" hidden>確認をやり直す</button><div class="actions"><button id="send" disabled>送信する</button><button class="secondary" id="back">入力に戻る</button></div></div>
-<div id="success" hidden><div class="receipt"><strong>● 受付完了</strong><h2 tabindex="-1">送信しました</h2><p>フィードバックをお寄せいただき、<br>ありがとうございました。</p></div><a class="primary" href="https://trainlcd.app/">TrainLCDのトップへ</a></div>
+<div id="confirmation" hidden><h2 tabindex="-1" data-en="Review your feedback">送信内容の確認</h2><div id="preview"></div><h3 data-en="Before you send">送信する前に</h3><p data-en="TrainLCD is developed by one person. Some requests may take time to address, and some may be beyond what I can do. Please send each report only once.">TrainLCDは個人で開発しています。内容によっては対応に時間がかかったり、対応できない場合があります。同じ内容の複数送信はお控えください。</p><div id="challenge"></div><button type="button" id="retry" hidden data-en="Retry verification">確認をやり直す</button><div class="actions"><button id="send" disabled data-en="Send feedback">送信する</button><button class="secondary" id="back" data-en="Back to editing">入力に戻る</button></div></div>
+<div id="success" hidden><div class="receipt"><strong data-en="● Received">● 受付完了</strong><h2 tabindex="-1" data-en="Feedback sent">送信しました</h2><p data-en="Thank you for sharing your feedback.">フィードバックをお寄せいただき、<br>ありがとうございました。</p></div><a class="primary" href="https://trainlcd.app/" data-en="Go to the TrainLCD homepage">TrainLCDのトップへ</a></div>
 <p role="status" id="status"></p>
-<noscript>フォームの送信には JavaScript を有効にしてください。</noscript>
+<noscript>フォームの送信には JavaScript を有効にしてください。 <span lang="en">Enable JavaScript to send feedback.</span></noscript>
 </section>
-<aside id="help"><strong>うまく動作しないときは</strong><a href="https://trainlcd.app/faq/" target="_blank" rel="noopener">よくある質問　›</a><a href="https://status.trainlcd.app/" target="_blank" rel="noopener">障害情報　›</a></aside>
+<aside id="help"><strong data-en="Need help?">うまく動作しないときは</strong><a href="https://trainlcd.app/faq/" target="_blank" rel="noopener" data-en="FAQ ›">よくある質問　›</a><a href="https://status.trainlcd.app/" target="_blank" rel="noopener" data-en="Service status ›">障害情報　›</a></aside>
 </main><footer class="footer-container">
 <div class="footer-inner">
 <div class="footer-top">
@@ -50,15 +51,15 @@
 <img class="footer-appLogo" src="/logo.svg" alt="">
 <p class="footer-appName">TrainLCD</p>
 </div>
-<p class="footer-description">電車のあの画面、持ち歩けます。</p>
+<p class="footer-description" data-en="Take the onboard train display with you.">電車のあの画面、持ち歩けます。</p>
 <div class="footer-socialList">
-<a href="https://x.com/trainlcd" target="_blank" rel="noopener noreferrer" aria-label="X(旧Twitter)で@trainlcdをフォロー" class="footer-socialLink">
+<a href="https://x.com/trainlcd" target="_blank" rel="noopener noreferrer" aria-label="X(旧Twitter)で@trainlcdをフォロー" data-en-aria-label="Follow @trainlcd on X" class="footer-socialLink">
 <svg width="1em" height="1em" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg" class="footer-twitterIcon">
 <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" fill="white">
 </path>
 </svg>
 </a>
-<a href="https://discord.gg/tsemdME9Nz" target="_blank" rel="noopener noreferrer" aria-label="Discordサーバーへ参加" class="footer-socialLink">
+<a href="https://discord.gg/tsemdME9Nz" target="_blank" rel="noopener noreferrer" aria-label="Discordサーバーへ参加" data-en-aria-label="Join the Discord server" class="footer-socialLink">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" class="footer-discordIcon">
 <g data-name="\u56FE\u5C42 2">
 <g data-name="Discord Logos">
@@ -72,25 +73,25 @@
 </div>
 <div class="footer-columns">
 <div class="footer-column">
-<p class="footer-columnHeading">プロダクト</p>
-<a href="https://trainlcd.app/#features" class="footer-link">できること</a>
-<a href="https://trainlcd.app/#portrait" class="footer-link">ポートレートモード</a>
+<p class="footer-columnHeading" data-en="Product">プロダクト</p>
+<a href="https://trainlcd.app/#features" class="footer-link" data-en="Features">できること</a>
+<a href="https://trainlcd.app/#portrait" class="footer-link" data-en="Portrait mode">ポートレートモード</a>
 <a href="https://trainlcd.app/#tablet" class="footer-link">iPad</a>
-<a href="https://trainlcd.app/#wearable" class="footer-link">スマートウォッチ</a>
-<a href="https://trainlcd.app/faq" class="footer-link">よくある質問</a>
+<a href="https://trainlcd.app/#wearable" class="footer-link" data-en="Smartwatches">スマートウォッチ</a>
+<a href="https://trainlcd.app/faq" class="footer-link" data-en="FAQ">よくある質問</a>
 </div>
 <div class="footer-column">
-<p class="footer-columnHeading">コミュニティ</p>
+<p class="footer-columnHeading" data-en="Community">コミュニティ</p>
 <a href="https://github.com/TrainLCD/MobileApp" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a href="https://discord.gg/tsemdME9Nz" class="footer-link" target="_blank" rel="noopener noreferrer">Discord</a>
-<a href="https://x.com/trainlcd" class="footer-link" target="_blank" rel="noopener noreferrer">X (旧Twitter)</a>
-<a href="https://status.trainlcd.app" class="footer-link" target="_blank" rel="noopener noreferrer">障害情報</a>
+<a href="https://x.com/trainlcd" class="footer-link" target="_blank" rel="noopener noreferrer" data-en="X (formerly Twitter)">X (旧Twitter)</a>
+<a href="https://status.trainlcd.app" class="footer-link" target="_blank" rel="noopener noreferrer" data-en="Service status">障害情報</a>
 </div>
 <div class="footer-column">
-<p class="footer-columnHeading">ポリシー</p>
-<a href="https://trainlcd.app/privacy-policy" class="footer-link">プライバシーポリシー</a>
+<p class="footer-columnHeading" data-en="Policies">ポリシー</p>
+<a href="https://trainlcd.app/privacy-policy" class="footer-link" data-en="Privacy Policy (Japanese)">プライバシーポリシー</a>
 <a href="https://trainlcd.app/privacy-policy-en" class="footer-link">Privacy Policy (English)</a>
-<a href="https://tinykitten.me" class="footer-link" target="_blank" rel="noopener noreferrer">開発者のポートフォリオ</a>
+<a href="https://tinykitten.me" class="footer-link" target="_blank" rel="noopener noreferrer" data-en="Developer portfolio">開発者のポートフォリオ</a>
 </div>
 </div>
 </div>
@@ -98,7 +99,7 @@
 </div>
 <div class="footer-bottom">
 <p class="footer-copyright">© 2019-<span id="copyright-year">2026</span> TinyKitten(Tsubasa SEKIGUCHI)<br/>and the Volunteer TrainLCD development team.</p>
-<a href="https://tinykitten.me" target="_blank" rel="noopener noreferrer" aria-label="開発者のポートフォリオ" class="footer-productLink">
+<a href="https://tinykitten.me" target="_blank" rel="noopener noreferrer" aria-label="開発者のポートフォリオ" data-en-aria-label="Developer portfolio" class="footer-productLink">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3247.38 630" width="162.36914" height="31.5">
 <g>
 <path fill="currentColor" d="M831.89,238.65h-18.97V105.35h-46.86v-16.61h112.38v16.61h-46.55v133.3Z">
