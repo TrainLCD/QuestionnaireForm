@@ -29,6 +29,19 @@ npm run build
 
 取り込み後は `npm test` を実行してください。ホームリンク内の画像の参照先と SVG の SHA-256 を検査します。素材の差分は `git diff 0226461 -- public/logo.svg` で確認できます。Wrangler のビルドでも同じテストを実行し、失敗した場合は配信を中止します。
 
+### Figma のロゴを更新する場合
+
+[アンケートフォームのデザイン](https://www.figma.com/design/ozeylNLa8Anpeyob2JKSnj/v10?node-id=2704-91) では、日本語・英語それぞれの PC・スマートフォン用ヘッダーとフッターの共通コンポーネントを更新します。公式 SVG は元サイズが 600 × 760、内側の青い線幅が 48 です。Figma に取り込んだ直後に、線幅と角丸を含めて縦横同じ倍率で縮小します。Plugin API では次のようにします。
+
+```js
+const logo = figma.createNodeFromSvg(svgSource); // public/logo.svg の内容
+logo.rescale(32 / logo.height);
+```
+
+高さ 32 px のとき、幅は約 25.26 px、青い線幅は約 2.02 px です。フレームの幅・高さだけを変更すると線幅が元のまま残るため、手動編集では Scale ツールを使います。
+
+更新後は日英・PC・スマートフォンの画面でヘッダーとフッターのインスタンスを確認します。特にスマートフォン版フッターのロゴを拡大し、ブラウザーで表示した公式 SVG と見比べてください。黒い外側の角丸が見え、青い線が白い駅番号欄の周囲に収まっていれば完了です。
+
 ## 本番配信
 
 `trainlcd.app` を管理する Cloudflare アカウントで Wrangler にログインします。本番 Worker は `trainlcd-questionnaire`、連携先は `trainlcd-worker` です。レート制限の名前空間は同じアカウントで別用途と共有しないでください。
