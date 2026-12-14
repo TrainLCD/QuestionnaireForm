@@ -43,7 +43,7 @@ export default {
       const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: proof }),
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(8000),
       });
       if (!verification.ok) return reply(503);
