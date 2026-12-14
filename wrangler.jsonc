@@ -1,0 +1,25 @@
+{
+  "name": "trainlcd-questionnaire",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trainlcd-questionnaire",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      "namespace_id": "81754",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}
